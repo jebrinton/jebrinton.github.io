@@ -25,3 +25,45 @@ _raw_photos/
 
 # Local working notes / seed prompts
 seed_prompts/
+
+# Python
+__pycache__/
+
+# LaTeX build by-products (they record local file paths)
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# ---------------------------------------------------------------------
+# Local-only working material. GitHub Pages serves every tracked file in
+# this repo at jbrin.me/<path>, so anything that is not part of the site
+# (notes, drafts, old versions, originals) stays on disk and out of git.
+# ---------------------------------------------------------------------
+/TODO.md
+/OVERHAUL_TASKS.md
+/bio.md
+/CLAUDE.local.md
+/archive/
+/mockups/
+/_drafts/
+/site_src/content/index.md
+/site_src/content/about.yml
+/site_src/content/offline.yml
+/assets/favorite_images/
+/assets/inspiration/
+
+# Font packages: only the web files the stylesheet loads are published.
+# The ITF Free Font License does not allow putting the font packages on a
+# public server; local copies stay for `build.py --favicon`.
+/assets/fonts/Comico_Complete/
+/assets/fonts/Gambetta_Complete/Fonts/OTF/
+/assets/fonts/Gambetta_Complete/Fonts/TTF/
+/assets/fonts/Gambetta_Complete/Fonts/WEB/README.md
+/assets/fonts/Gambetta_Complete/Fonts/WEB/css/
+/assets/fonts/Gambetta_Complete/Fonts/WEB/fonts/*.eot
+/assets/fonts/Gambetta_Complete/Fonts/WEB/fonts/*.ttf
+/assets/fonts/Gambetta_Complete/Fonts/WEB/fonts/*Variable*
+/assets/fonts/Gambetta_Complete/Fonts/WEB/fonts/*Light*
+/assets/fonts/Gambetta_Complete/Fonts/WEB/fonts/*BoldItalic*
+/assets/fonts/Gambetta_Complete/Fonts/WEB/fonts/*MediumItalic*
+/assets/fonts/Gambetta_Complete/Fonts/WEB/fonts/*SemiboldItalic*

@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
   <title>404 &mdash; Jacob Brinton</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=2">
   <style>
     .four-oh-four {
       position: relative;
@@ -81,18 +82,17 @@
 
   <nav class="nav" id="site-nav" role="navigation" aria-label="Main navigation">
     <a href="index.html" class="nav__home">Jacob Brinton</a>
-    <ul class="nav__links" role="list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="travels.html">Travels</a></li>
-      <li><a href="offline.html">Offline</a></li>
-      <li><a href="resume.html">Resume</a></li>
-    </ul>
-    <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false"
-            onclick="var n=document.getElementById('site-nav');n.classList.toggle('nav--open');this.setAttribute('aria-expanded',n.classList.contains('nav--open'))">
+    <button type="button" class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
+    <ul class="nav__links" id="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="travels.html">Travels</a></li>
+      <li><a href="resume.html">Resume</a></li>
+    </ul>
   </nav>
+  <script defer src="js/nav-menu.js"></script>
 
   <section class="four-oh-four">
     <div class="four-oh-four__canvas" id="glitch-canvas"></div>

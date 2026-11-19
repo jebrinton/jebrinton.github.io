@@ -52,8 +52,10 @@ Connect to `http://127.0.0.1:8788/mcp`. `PORT` may override the port; the server
 
 ## Vercel
 
+Production endpoint: **https://jbrin-blog-mcp.vercel.app/mcp** (Streamable HTTP, no authentication). Verified with an unauthenticated MCP SDK client on November 10, 2026: all three tools respond, the index contains seven posts, and quick-take retrieval works.
+
 The deployment project root **must be this `mcp/` directory**, not the website repository root. It is a self-contained Node project; application imports never reach outside it. `api/mcp.js` is the Node function, and `vercel.json` maps `/mcp` to it. The public endpoint will be `https://<deployment-domain>/mcp`. No secret environment variables are required.
 
 Sign into Vercel before deploying. From `mcp/`, use the Vercel CLI to link/deploy this directory as a separate project. For a Git-connected project, set its Root Directory to `mcp`. Do not deploy the repository root or add private content to this folder. `.vercelignore` excludes tests and environment files. Host/platform-level request limits can be added if public traffic warrants them.
 
-This implementation is ready for local verification; deploying it and connecting a remote client are separate steps.
+The standalone Vercel project is `jbrin-blog-mcp`. The website remains on GitHub Pages; this service reads its public index, so published posts and quick takes become available without redeploying the service (subject to the cache above).

@@ -52,10 +52,12 @@ body {
   pointer-events: none;
 }
 
-.nav__home {
+.nav__home, .nav__links {
   font-family: var(--heading-stack);
-  font-size: 18px;
-  letter-spacing: 0.01em;
+  font-size: 24.3px;
+}
+
+.nav__home {
   color: var(--ink);
   text-decoration: none;
   line-height: 1;
@@ -64,12 +66,9 @@ body {
 
 .nav__links {
   display: flex;
-  align-items: center; /* fix Comico glyph-metric drift between items */
+  align-items: center;
   gap: 36px;
   list-style: none;
-  font-family: var(--heading-stack);
-  font-size: 18px;
-  letter-spacing: 0.08em;
 }
 .nav__links li {
   display: flex;
@@ -112,8 +111,8 @@ body {
   background: var(--paper);
   justify-content: center;
   align-items: center;
-  gap: 40px;
-  font-size: 20px;
+  gap: clamp(12px, 5vh, 40px);
+  overflow-y: auto;
   z-index: 99;
 }
 .nav--open .nav__hamburger { z-index: 200; }
@@ -285,12 +284,20 @@ img.full {
   margin-bottom: 80px;
 }
 .gallery__item {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
   break-inside: avoid;
   page-break-inside: avoid;
   margin-bottom: 6px;
   overflow: hidden;
   cursor: pointer;
   background: var(--paper-soft);
+}
+.gallery__item:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
 }
 .gallery__item img {
   width: 100%;
@@ -303,13 +310,18 @@ img.full {
   display: none;
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
   background: rgba(26, 23, 20, 0.96);
-  z-index: 500;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
-.lightbox.lb-open { display: flex; }
+.lightbox[open] { display: flex; }
+body:has(.lightbox[open]) { overflow: hidden; }
 
 .lightbox__img {
   max-width: 90vw;
@@ -410,7 +422,7 @@ img.full {
 }
 .email-protect::after {
   content: attr(data-u) "\40" attr(data-d);   /* \40 = @ */
-  font-size: 14px;
+  font-size: var(--email-size, 14px);
   text-decoration: underline;
   text-decoration-color: var(--link-underline);
   text-underline-offset: 3px;
@@ -427,7 +439,7 @@ footer {
   align-items: center;
 }
 .footer__email {
-  font-size: 14px;
+  font-family: var(--heading-stack);
   color: var(--ink-soft);
 }
 .footer__email a {
@@ -506,5 +518,6 @@ footer {
     max-width: 100%;
   }
 
-  .lightbox__nav { display: none; }
+  .lightbox__img { max-width: calc(100vw - 84px); }
+  .lightbox__nav { padding: 12px; }
 }
