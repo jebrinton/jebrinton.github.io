@@ -8,12 +8,12 @@
 # =============================================================================
 
 fonts:
-  # Headings — Karrik. One weight only.
+  # Headings — local Big Caslon, then the bundled Libre Caslon Display.
   heading:
-    family: Karrik
-    stack: '"Karrik", sans-serif'
+    family: Libre Caslon Display
+    stack: '"Big Caslon", "Libre Caslon Display", Georgia, serif'
     files:
-      - { weight: 400, style: normal, otf: assets/fonts/karrik/Karrik-Regular.otf }
+      - { weight: 400, style: normal, ttf: assets/fonts/libre-caslon-display/LibreCaslonDisplay-Regular.ttf }
   # Body — Gambetta (serif text face). Several weights + italics available.
   body:
     family: Gambetta
@@ -67,7 +67,7 @@ Warm paper, ink-on-paper serif, lots of whitespace. Editorial, calm, personal �
 
 ## Type
 
-- **Headings and navigation:** Karrik. **Body:** Gambetta. Both self-hosted.
+- **Headings and navigation:** Big Caslon where installed, with Libre Caslon Display bundled as the fallback. **Body:** Gambetta (self-hosted).
 - Big-serif display `h1` on Home; generous line-height and a capped line length
   (`measure`) for readability.
 - Italics (Gambetta italic) are the main emphasis tool, like in the mockup.

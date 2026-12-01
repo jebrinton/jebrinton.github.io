@@ -84,7 +84,7 @@ def generate_css(tokens: dict) -> str:
         for f in font["files"]:
             sources = ",\n       ".join(
                 f"url('{_css_font_path(f[key])}') format('{fmt}')"
-                for key, fmt in (("woff2", "woff2"), ("woff", "woff"), ("otf", "opentype"))
+                for key, fmt in (("woff2", "woff2"), ("woff", "woff"), ("otf", "opentype"), ("ttf", "truetype"))
                 if key in f
             )
             parts.append(
@@ -418,58 +418,30 @@ def optimize_images(force: bool = False) -> None:
 # ─── Favicon generation ────────────────────────────────────────────────────────
 
 def generate_favicon() -> None:
-    try:
-        from PIL import Image as PILImage, ImageDraw, ImageFont
-    except ImportError:
-        print("  ! Pillow not installed. Run: pip install Pillow", file=sys.stderr)
-        return
+    from PIL import Image, ImageDraw, ImageFont
 
-    font_path = (
-        ASSETS / "fonts" / "Comico_Complete" / "Fonts" / "WEB" / "fonts"
-        / "Comico-Regular.ttf"
-    )
-    if not font_path.exists():
-        print(f"  ! Font not found: {font_path}", file=sys.stderr)
-        return
+    design = parse_design_tokens()
+    font_path = ROOT / design["fonts"]["heading"]["files"][0]["ttf"]
+    ink, paper = design["colors"]["accent"], design["colors"]["paper"]
 
-    VERMILLION = (226, 85, 61)
-    PAPER      = (244, 241, 234)
+    def make_icon(size: int) -> Image.Image:
+        # Supersample the fine serifs and give the smallest icons a little more ink.
+        side = size * 4
+        image = Image.new("RGB", (side, side), paper)
+        draw = ImageDraw.Draw(image)
+        font = ImageFont.truetype(str(font_path), side)
+        left, top, right, bottom = font.getbbox("JB")
+        font = font.font_variant(size=round(side * side * 0.86 / max(right-left, bottom-top)))
+        stroke = 1 if size <= 32 else 0
+        left, top, right, bottom = draw.textbbox((0, 0), "JB", font=font, stroke_width=stroke)
+        origin = ((side-left-right)/2, (side-top-bottom)/2)
+        draw.text(origin, "JB", font=font, fill=ink, stroke_width=stroke, stroke_fill=ink)
+        return image.resize((size, size), Image.Resampling.LANCZOS)
 
-    def _make_icon(size: int, bg: tuple | None = None) -> PILImage.Image:
-        img = PILImage.new("RGBA", (size, size), (0, 0, 0, 0))
-        draw = ImageDraw.Draw(img)
-        if bg:
-            draw.rectangle([0, 0, size, size], fill=bg + (255,))
-        font_size = int(size * 0.55)
-        try:
-            font = ImageFont.truetype(str(font_path), font_size)
-        except Exception:
-            font = ImageFont.load_default()
-        text = "JB"
-        bbox = draw.textbbox((0, 0), text, font=font)
-        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        x = (size - tw) // 2 - bbox[0]
-        y = (size - th) // 2 - bbox[1]
-        draw.text((x, y), text, fill=VERMILLION + (255,), font=font)
-        return img
-
-    # favicon-32.png
-    ico32 = _make_icon(32, PAPER)
-    ico32.save(str(ROOT / "favicon-32.png"), "PNG")
-
-    # apple-touch-icon.png (180x180)
-    touch = _make_icon(180, PAPER)
-    touch.save(str(ROOT / "apple-touch-icon.png"), "PNG")
-
-    # favicon.ico (multi-size)
-    ico16 = _make_icon(16, PAPER)
-    ico48 = _make_icon(48, PAPER)
-    ico16.save(
-        str(ROOT / "favicon.ico"),
-        format="ICO",
-        sizes=[(16, 16), (32, 32), (48, 48)],
-        append_images=[ico32, ico48],
-    )
+    icons = [make_icon(size) for size in (16, 32, 48)]
+    icons[1].save(ROOT / "favicon-32.png")
+    make_icon(180).save(ROOT / "apple-touch-icon.png")
+    icons[-1].save(ROOT / "favicon.ico", sizes=[im.size for im in icons], append_images=icons[:-1])
 
     print("  Favicon files written: favicon.ico, favicon-32.png, apple-touch-icon.png")
 
