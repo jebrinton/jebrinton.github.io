@@ -443,7 +443,8 @@ def generate_favicon() -> None:
     make_icon(180).save(ROOT / "apple-touch-icon.png")
     icons[-1].save(ROOT / "favicon.ico", sizes=[im.size for im in icons], append_images=icons[:-1])
 
-    print("  Favicon files written: favicon.ico, favicon-32.png, apple-touch-icon.png")
+    (ROOT / "assets/jb-caslon.ico").write_bytes((ROOT / "favicon.ico").read_bytes())
+    print("  Favicon files written: assets/jb-caslon.ico, favicon.ico, favicon-32.png, apple-touch-icon.png")
 
 
 # ─── Main ──────────────────────────────────────────────────────────────────────
