@@ -1,18 +1,20 @@
-# resume_src — single-source resume/CV/HTML build
+# resume_src — résumé and CV build
 
-One YAML file (`data.yml`) → three outputs:
+Edit `data.yml` for the main résumé and `cv.yml` for the academic CV.
+The main résumé follows the order of the titled blocks under `section:`.
 
 | Output                          | Path                 | Purpose                                  |
 | ------------------------------- | -------------------- | ---------------------------------------- |
 | 1-page résumé (PDF)             | `assets/resume.pdf`  | Industry / AI-safety lab applications    |
 | Standard academic CV (PDF)      | `assets/cv.pdf`      | PhD applications, academic fellowships   |
-| HTML résumé fragment            | `resume.html`        | Spliced into the site between markers    |
+| Website résumé page             | `resume.html`        | Embeds the main PDF                      |
 
 ## Layout
 
 ```
 resume_src/
-├── data.yml                       # source of truth — edit this
+├── data.yml                       # main résumé
+├── cv.yml                         # academic CV
 ├── build.py                       # renderer
 ├── templates/
 │   ├── resume.tex.j2              # 1-page LaTeX template
@@ -20,6 +22,8 @@ resume_src/
 │   └── resume_partial.html.j2     # HTML fragment template
 └── README.md
 ```
+
+The local Hill and July 2026 snapshots are in `archive/resumes/`.
 
 Generated artifacts (do NOT hand-edit):
 

@@ -1,0 +1,175 @@
+# Academic CV source. Build with python3 resume_src/build.py.
+
+personal:
+  name: "Jacob E. Brinton"
+  email: "jbrin@bu.edu"
+  website_url: "https://jbrin.me"
+  website_label: "jbrin.me"
+  linkedin_url: "https://linkedin.com/in/jbrinton"
+  linkedin_label: "linkedin.com/in/jbrinton"
+  github_url: "https://github.com/jebrinton"
+  github_label: "github.com/jebrinton"
+  location: "Boston, Massachusetts"
+
+education:
+  - institution: "Boston University"
+    dates: "May 2026"
+    degree: "B.A./M.S. in Mathematics and Computer Science"
+    detail: "GPA: 3.89 (B.A.); 4.0 (M.S.)"
+    coursework:
+      label: "Relevant coursework"
+      text: "Interpretable Machine Learning, Directed Study in LLM Translation Interpretability, Principles of ML, Natural Language Processing, Stochastic Processes, Causal Inference, Abstract Algebra, Advanced Algorithms, Intro to AI, Foundations of Mathematics, Logic and Programming Languages, Theory of Computation"
+    targets: [resume, cv]
+
+  - institution: "Utah State University"
+    dates: "Aug 2022 -- May 2023"
+    detail: "GPA: 4.0"
+    coursework:
+      label: "Relevant coursework"
+      text: "Honors Calculus II \\& III, Chemistry, Physics, Programming in C, CAD"
+    targets: [resume, cv]
+
+experience:
+  - title: "Technical Fellowship Reviewer"
+    org: Constellation
+    location: "Remote Contractor"
+    dates: "May 2026 -- Present"
+    bullets:
+      - text: "Screened and reference checked 200+ applicants to the Anthropic Fellows Program and the Astra Fellowship."
+        targets: [resume, cv]
+
+  - title: "Technical Interviewer"
+    org: FAR.AI
+    location: "Remote Contractor"
+    dates: "March -- July 2026"
+    bullets:
+      - text: "Interviewed research scientist and engineer candidates across a variety of ML, math, and programming questions."
+        targets: [resume, cv]
+
+  - title: "Executive Director"
+    org: "Boston University AI Safety \\& Alignment"
+    location: "Boston, MA"
+    dates: "May 2025 -- Present"
+    bullets:
+      - text: "Increased membership by 10x; members accepted to ERA, LASR, MARS, SPAR; Harvard and MIT graduate programs."
+        targets: [resume, cv]
+      - text: "Presented on a wide range of AI risks to over a dozen courses, reaching a total enrollment of 1{,}000+ students."
+        targets: [resume, cv]
+      - text: "Negotiated hackathon partnerships; organized 20 events, from guest speakers to interuni.\ socials and research meetings."
+        targets: [resume, cv]
+      - text: "Wrote and facilitated technical AI safety curriculum; organized 6 discussion cohorts and 2 upskilling programs."
+        targets: [resume, cv]
+    targets: [resume, cv]
+
+  - title: "AI Safety Fieldbuilding Mentor"
+    org: "Pathfinder Fellowship (Kairos)"
+    location: "Remote"
+    dates: "Dec 2025 -- May 2026"
+    bullets:
+      - text: "Guided Columbia University's AI safety group directors on outreach strategy, lecture series, and leadership transitions."
+        targets: [resume, cv]
+    targets: [resume, cv]
+
+
+  - title: "Research Fellow"
+    org: "Mentorship for Alignment Researchers (Cambridge AI Safety Hub)"
+    location: "Cambridge, UK"
+    dates: "Dec 2025 -- Present"
+    bullets:
+      - text: "Developed model diffing interpretability methods for model safeguard checkpoints; mentored by Prof. Zhijing Jin."
+        targets: [resume, cv]
+    targets: [resume, cv]
+
+  - title: "Teaching Fellow, Course Assistant"
+    org: "Boston University College of Arts and Sciences, College of Engineering"
+    location: "Boston, MA"
+    dates: "Aug 2024 -- Dec 2025"
+    bullets:
+      - text: "Taught in lab sections and office hours for linear algebra, computer systems, and calculus courses."
+        targets: [resume, cv]
+    targets: [resume, cv]
+
+
+  - title: "Machine Learning Research Intern"
+    org: "NSF Research Experiences for Undergraduates, Montana State University"
+    location: "Bozeman, MT"
+    dates: "May 2023 -- Aug 2023"
+    bullets:
+      - text: "Designed UAV flight experiment, collecting 3 hours of audio; applied signal processing and ML methods for detection."
+    targets: [resume, cv]
+
+  - title: "Undergraduate Researcher"
+    org: "DIRECT Laboratory (Utah State University)"
+    location: "Logan, UT"
+    dates: "Dec 2022 -- May 2023"
+    bullets:
+      - text: "Wrote Python-based publishers and subscribers in ROS for robot pathfinding and camera movement."
+        targets: [resume, cv]
+    targets: [resume, cv]
+
+  - title: "Ground Station Subteam Member"
+    org: "Get Away Special Satellite Team"
+    location: "Logan, UT"
+    dates: "Sep 2022 -- May 2023"
+    bullets:
+      - text: "3D-modeled and manufactured prototypes in SolidWorks for an S-band patch antenna connection and coverglass frame."
+        targets: [resume, cv]
+    targets: [cv]
+
+projects:
+  - title: "The Interlingua Hypothesis: LLMs Translate via a Latent Task-agnostic Feature Space"
+    dates: "Oct 2026"
+    venue: "\\textbf{J.~Brinton}, J.~Brinkmann, M.~Crovella, A.~Mueller. EMNLP 2026 (Oral; award nominee), \\href{https://arxiv.org/abs/2609.00515}{arXiv:2609.00515}"
+    bullets:
+      - text: "Experimented on whether LLMs translate via shared multilingual representations as opposed to pairwise mappings."
+      - text: "Used gradient-based methods to identify and then causally validate components implicated in translation."
+      - text: "Quantified multilinguality of features' receptive fields and output spaces and representation similarity across layers."
+      - text: "Presented posters at the New England Mechanistic Interpretability Workshop and Boston University's UROP Symposium."
+        targets: [resume, cv]
+    targets: [resume, cv]
+
+  - title: "Cross-Language Synonym Analysis and Scoring"
+    dates: "Sep 2024 -- Jan 2025"
+    bullets:
+      - text: "Devised and empirically computed metrics for cross-language synonym closeness and translation flexibility."
+        targets: [resume, cv]
+        targets: [resume, cv]
+    targets: [resume, cv]
+
+  - title: "Assessing LWIR and Visual Sensor Modalities for UAV Detection and Tracking"
+    dates: "May 2024"
+    venue: "2024 IEEE Intermountain Engineering, Technology and Computing (IETC), pp.~141--146"
+    doi: "10.1109/IETC61393.2024.10564431"
+    bullets:
+      - text: "Coauthored paper assessing long-wave infrared (LWIR) and visual sensor modalities for UAV detection."
+        targets: [resume, cv]
+    targets: [resume, cv]
+
+  - title: "Tetris Reinforcement Learning Agent"
+    dates: "Apr 2024 -- May 2024"
+    bullets:
+      - text: "Designed Q-learning agent with heuristic-guided exploration and reward shaping; placed 2nd in 150-person course."
+        targets: [resume, cv]
+    targets: [resume, cv]
+
+awards:
+  - name: "Boston University Undergraduate Research Opportunities Program (UROP) \\textemdash\\ Summer Research Fellowship"
+    date: "Summer 2025"
+    note: "Funded the Noisy Translation Channels project; presented poster at NEMI."
+    targets: [cv]
+
+  - name: "Tetris Reinforcement Learning Competition \\textemdash\\ 2nd of 150"
+    date: "May 2024"
+    note: "CS 440 Introduction to Artificial Intelligence, Boston University."
+    targets: [cv]
+
+presentations:
+  - title: "Noisy Translation Channels in Large Language Models"
+    venue: "New England Mechanistic Interpretability workshop (NEMI)"
+    date: "2025"
+    kind: "Poster"
+    targets: [cv]
+
+skills:
+  technical: "Python, PyTorch, HuggingFace, nnsight, Weights \\& Biases, Claude Code, OCaml, C"
+  languages: "English (Native), Spanish (Fluent)"

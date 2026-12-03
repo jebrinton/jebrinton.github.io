@@ -41,7 +41,7 @@
   {\normalfont\large\bfseries\MakeUppercase}
   {}{0em}{}
   [\vspace{1pt}\hrule height 0.4pt\relax]
-\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\section}{0pt}{3pt}{2pt}
 
 % ---------- List formatting ----------
 \setlist[itemize]{
@@ -56,18 +56,13 @@
 
 % ---------- Entry macros ----------
 \newcommand{\entry}[4]{%
-  \par\vspace{1pt}%
+  \par\vspace{0.5pt}%
   \noindent\textbf{#1}\hfill\textit{#2}\par
   \ifstrempty{#3}{%
     \ifstrempty{#4}{}{\noindent\hfill #4\par}%
   }{%
     \noindent\textit{#3}\ifstrempty{#4}{}{\hfill #4}\par
   }%
-}
-
-\newcommand{\projentry}[2]{%
-  \par\vspace{1pt}%
-  \noindent\textbf{#1}\hfill\textit{#2}\par
 }
 
 % ---------- Header ----------
@@ -79,7 +74,7 @@
     \;$\cdot$\;
     \href{https://jbrin.me}{jbrin.me}
     \;$\cdot$\;
-    Boston, Massachusetts
+    Bay Area, CA
     \\[1pt]
     \href{https://linkedin.com/in/jbrinton}{linkedin.com/in/jbrinton}
     \;$\cdot$\;
@@ -92,38 +87,55 @@
 \begin{document}
 \resumeheader
 
-% ---------- EDUCATION (full width) ----------
-\section{Education}
+\section{Selected Research}
 
-\entry{Boston University}{May 2026}{B.A./M.S. in Mathematics and Computer Science}{GPA: 3.89 (B.A.); 4.0 (M.S.)}
+\entry{Independent AI Policy Writing}{Nov 2026}{}{}
 \begin{itemize}
-  \item \textbf{Relevant coursework:} Interpretable Machine Learning, Directed Study in LLM Translation Interpretability, Principles of ML, Natural Language Processing, Stochastic Processes, Causal Inference, Abstract Algebra, Advanced Algorithms, Intro to AI, Foundations of Mathematics, Logic and Programming Languages, Theory of Computation\end{itemize}
-\entry{Utah State University}{Aug 2022 -- May 2023}{}{}
-\begin{itemize}
-  \item \textbf{Relevant coursework:} Honors Calculus II \& III, Chemistry, Physics, Programming in C, CAD\hfill GPA: 4.0\end{itemize}
-
-% ---------- EXPERIENCE ----------
-\section{Experience}
-\entry{Technical Fellowship Reviewer}{May 2026 -- Present}{Constellation}{Remote Contractor}
-\begin{itemize}
-  \item Screened and reference checked 200+ applicants to the Anthropic Fellows Program and the Astra Fellowship.
+  \item Memo on how congressional oversight could be used to investigate frontier AI companies.
+  \item Piece on the threat vectors that a data center kill switch would avoid and analysis of the latency required for shutoff.
+  \item Piece on the capabilities gap between internal and publicly available AI models, and a proposal for minimizing its risks.
 \end{itemize}
-\entry{Technical Interviewer}{March 2026 -- Present}{FAR.AI}{Remote Contractor}
+\entry{The Interlingua Hypothesis: LLMs Translate via a Latent Task-agnostic Feature Space}{Oct 2026}{}{}
+\noindent\textit{\textbf{J.~Brinton}, J.~Brinkmann, M.~Crovella, A.~Mueller. EMNLP 2026 (Oral; award nominee), \href{https://arxiv.org/abs/2609.00515}{arXiv:2609.00515}}.\par
+\begin{itemize}
+  \item Experimented on whether LLMs translate via shared multilingual representations as opposed to pairwise mappings.
+  \item Used gradient-based methods to identify and then causally validate components implicated in translation.
+  \item Quantified multilinguality of features' receptive fields and output spaces and representation similarity across layers.
+\end{itemize}
+\entry{Assessing LWIR and Visual Sensor Modalities for UAV Detection and Tracking}{May 2024}{}{}
+\noindent\textit{\href{https://doi.org/10.1109/IETC61393.2024.10564431}{2024 IEEE Intermountain Engineering, Technology and Computing (IETC), pp.~141--146}}.\par
+\begin{itemize}
+  \item Coauthored paper assessing long-wave infrared (LWIR) and visual sensor modalities for UAV detection.
+\end{itemize}
+
+\section{Experience}
+
+\entry{Co-founder}{June 2026 -- Present}{Lateral Workshop}{Berkeley, CA}
+\begin{itemize}
+  \item Selected 34 mid-career and senior professionals from 700 applications for a three-day workshop on AI risk.
+  \item The cohort included a former White House National Security Council director for international economics, a former Iowa Senate minority leader, and the New York State Senate staff lead for the RAISE Act.
+\end{itemize}
+\entry{Technical Fellowship Reviewer}{May 2026 -- July 2026}{Constellation}{Remote Contractor}
+\begin{itemize}
+  \item Screened and reference-checked 200+ applicants to the Anthropic Fellows Program and the Astra Fellowship.
+\end{itemize}
+\entry{Technical Interviewer}{March 2026 -- July 2026}{FAR.AI}{Remote Contractor}
 \begin{itemize}
   \item Interviewed research scientist and engineer candidates across a variety of ML, math, and programming questions.
 \end{itemize}
-\entry{Executive Director}{May 2025 -- Present}{Boston University AI Safety \& Alignment}{Boston, MA}
+\entry{Executive Director}{May 2025 -- June 2026}{Boston University AI Safety \& Alignment}{Boston, MA}
 \begin{itemize}
   \item Increased membership by 10x; members accepted to ERA, LASR, MARS, SPAR; Harvard and MIT graduate programs.
   \item Presented on a wide range of AI risks to over a dozen courses, reaching a total enrollment of 1{,}000+ students.
   \item Negotiated hackathon partnerships; organized 20 events, from guest speakers to interuni. socials and research meetings.
   \item Wrote and facilitated technical AI safety curriculum; organized 6 discussion cohorts and 2 upskilling programs.
+  \item Helped run the AI Safety \& Policy Lab, where students advised state lawmakers on AI policy issues.
 \end{itemize}
 \entry{AI Safety Fieldbuilding Mentor}{Dec 2025 -- May 2026}{Pathfinder Fellowship (Kairos)}{Remote}
 \begin{itemize}
   \item Guided Columbia University's AI safety group directors on outreach strategy, lecture series, and leadership transitions.
 \end{itemize}
-\entry{Research Fellow}{Dec 2025 -- Present}{Mentorship for Alignment Researchers (Cambridge AI Safety Hub)}{Cambridge, UK}
+\entry{Research Fellow}{Dec 2025 -- April 2026}{Mentorship for Alignment Researchers (Cambridge AI Safety Hub)}{Cambridge, UK}
 \begin{itemize}
   \item Developed model diffing interpretability methods for model safeguard checkpoints; mentored by Prof. Zhijing Jin.
 \end{itemize}
@@ -140,35 +152,16 @@
   \item Wrote Python-based publishers and subscribers in ROS for robot pathfinding and camera movement.
 \end{itemize}
 
-% ---------- PROJECTS & PUBLICATIONS ----------
-\section{Projects \& Publications}
-\projentry{The Interlingua Hypothesis: LLMs Translate via a Latent Task-agnostic Feature Space}{Oct 2026}
-\noindent\textit{\textbf{J.~Brinton}, J.~Brinkmann, M.~Crovella, A.~Mueller. EMNLP 2026 (Oral; award nominee), \href{https://arxiv.org/abs/2609.00515}{arXiv:2609.00515}}.\par
-\begin{itemize}
-  \item Experimented on whether LLMs translate via shared multilingual representations as opposed to pairwise mappings.
-  \item Used gradient-based methods to identify and then causally validate components implicated in translation.
-  \item Quantified multilinguality of features' receptive fields and output spaces and representation similarity across layers.
-  \item Presented posters at the New England Mechanistic Interpretability Workshop and Boston University's UROP Symposium.
-\end{itemize}
-\projentry{Cross-Language Synonym Analysis and Scoring}{Sep 2024 -- Jan 2025}
-\begin{itemize}
-  \item Devised and empirically computed metrics for cross-language synonym closeness and translation flexibility.
-\end{itemize}
-\projentry{Assessing LWIR and Visual Sensor Modalities for UAV Detection and Tracking}{May 2024}
-\noindent\textit{\href{https://doi.org/10.1109/IETC61393.2024.10564431}{2024 IEEE Intermountain Engineering, Technology and Computing (IETC), pp.~141--146}}.\par
-\begin{itemize}
-  \item Coauthored paper assessing long-wave infrared (LWIR) and visual sensor modalities for UAV detection.
-\end{itemize}
-\projentry{Tetris Reinforcement Learning Agent}{Apr 2024 -- May 2024}
-\begin{itemize}
-  \item Designed Q-learning agent with heuristic-guided exploration and reward shaping; placed 2nd in 150-person course.
-\end{itemize}
+\section{Education}
 
-% ---------- SKILLS (full width) ----------
+\entry{Boston University}{May 2026}{B.A./M.S. in Mathematics and Computer Science}{GPA: 3.89 (B.A.); 4.0 (M.S.)}
+\entry{Utah State University}{Aug 2022 -- May 2023}{Get Away Special Satellite Team, Engineering Council}{Logan, UT}
+
 \section{Skills}
 
 \par\vspace{1pt}%
 \noindent\textbf{Technical:} Python, PyTorch, HuggingFace, nnsight, Weights \& Biases, Claude Code, OCaml, C.\par
 \noindent\textbf{Languages:} English (Native), Spanish (Fluent).
+
 
 \end{document}

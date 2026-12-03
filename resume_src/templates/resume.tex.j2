@@ -41,7 +41,7 @@
   {\normalfont\large\bfseries\MakeUppercase}
   {}{0em}{}
   [\vspace{1pt}\hrule height 0.4pt\relax]
-\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\section}{0pt}{3pt}{2pt}
 
 % ---------- List formatting ----------
 \setlist[itemize]{
@@ -56,18 +56,13 @@
 
 % ---------- Entry macros ----------
 \newcommand{\entry}[4]{%
-  \par\vspace{1pt}%
+  \par\vspace{0.5pt}%
   \noindent\textbf{#1}\hfill\textit{#2}\par
   \ifstrempty{#3}{%
     \ifstrempty{#4}{}{\noindent\hfill #4\par}%
   }{%
     \noindent\textit{#3}\ifstrempty{#4}{}{\hfill #4}\par
   }%
-}
-
-\newcommand{\projentry}[2]{%
-  \par\vspace{1pt}%
-  \noindent\textbf{#1}\hfill\textit{#2}\par
 }
 
 % ---------- Header ----------
@@ -92,10 +87,13 @@
 \begin{document}
 \resumeheader
 
-% ---------- EDUCATION (full width) ----------
-\section{Education}
+<% for section in data.section %>
+\section{<<= section.title | replace('&', '\\&') =>>}
+<% set entries = section.get('entries', []) %>
+<% set layout = section.get('layout') %>
 
-<% for edu in data.education | only(target) %>
+<% if layout == 'education' %>
+<% for edu in entries | only(target) %>
 <# When an education entry has no degree but has both a detail (e.g. "GPA: 4.0")
    and coursework, render the detail inline with the coursework bullet to save
    a line. This is USU-specific today; if another no-degree school appears with
@@ -109,42 +107,28 @@
 <% endif %>
 <% endfor %>
 
-% ---------- EXPERIENCE ----------
-\section{Experience}
-<% for exp in data.experience | only(target) %>
-\entry{<<= exp.title =>>}{<<= exp.dates =>>}{<<= exp.get('org', '') =>>}{<<= exp.get('location', '') =>>}
-<% set exp_bullets = exp.get('bullets', []) | only(target) %>
-<% if exp_bullets %>
-\begin{itemize}
-<% for b in exp_bullets %>
-  \item <<= b.text =>>
-<% endfor %>
-\end{itemize}
-<% endif %>
-<% endfor %>
-
-% ---------- PROJECTS & PUBLICATIONS ----------
-\section{Projects \& Publications}
-<% for proj in data.projects | only(target) %>
-\projentry{<<= proj.title =>>}{<<= proj.dates =>>}
-<% if proj.get('venue') %>
-\noindent\textit{<% if proj.get('doi') %>\href{https://doi.org/<<= proj.doi =>>}{<<= proj.venue =>>}<% else %><<= proj.venue =>><% endif %>}.\par
-<% endif %>
-<% set proj_bullets = proj.get('bullets', []) | only(target) %>
-<% if proj_bullets %>
-\begin{itemize}
-<% for b in proj_bullets %>
-  \item <<= b.text =>>
-<% endfor %>
-\end{itemize}
-<% endif %>
-<% endfor %>
-
-% ---------- SKILLS (full width) ----------
-\section{Skills}
-
+<% elif layout == 'skills' %>
 \par\vspace{1pt}%
-\noindent\textbf{Technical:} <<= data.skills.technical =>>.\par
-\noindent\textbf{Languages:} <<= data.skills.languages =>>.
+\noindent\textbf{Technical:} <<= entries.technical =>>.\par
+\noindent\textbf{Languages:} <<= entries.languages =>>.
+
+<% else %>
+<% for item in entries | only(target) %>
+\entry{<<= item.title =>>}{<<= item.get('dates', '') =>>}{<<= item.get('org', '') =>>}{<<= item.get('location', '') =>>}
+<% if item.get('venue') %>
+\noindent\textit{<% if item.get('doi') %>\href{https://doi.org/<<= item.doi =>>}{<<= item.venue =>>}<% else %><<= item.venue =>><% endif %>}.\par
+<% endif %>
+<% set bullets = item.get('bullets', []) | only(target) %>
+<% if bullets %>
+\begin{itemize}
+<% for b in bullets %>
+  \item <<= b.text =>>
+<% endfor %>
+\end{itemize}
+<% endif %>
+<% endfor %>
+
+<% endif %>
+<% endfor %>
 
 \end{document}

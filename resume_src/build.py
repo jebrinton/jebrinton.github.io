@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Render resume.tex, cv.tex, and the site's HTML resume fragment from data.yml.
+Render resume.tex from data.yml and cv.tex from cv.yml.
 
 Usage:
-    python resume_src/build.py
+    python3 resume_src/build.py
 
 Outputs written:
     assets/resume.tex      (compile with pdflatex)
     assets/cv.tex          (compile with pdflatex)
-    resume.html            (in-place update between RESUME_CONTENT_START / END)
+    resume.html            (legacy HTML fragment only)
 
 Template delimiters (to avoid clashing with LaTeX braces):
     <<=  value  =>>        Jinja2 variable
@@ -29,6 +29,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "resume_src"
 DATA_PATH = SRC / "data.yml"
+CV_DATA_PATH = SRC / "cv.yml"
 TEMPLATES_DIR = SRC / "templates"
 ASSETS = ROOT / "assets"
 RESUME_HTML = ROOT / "resume.html"
@@ -158,8 +159,8 @@ def make_env(latex_mode: bool) -> Environment:
     return env
 
 
-def load_data():
-    with open(DATA_PATH, encoding="utf-8") as f:
+def load_data(path=DATA_PATH):
+    with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
@@ -228,12 +229,12 @@ def main() -> int:
     RESUME_TEX.write_text(resume_tex, encoding="utf-8")
     print(f"wrote {RESUME_TEX.relative_to(ROOT)}")
 
-    cv_tex = render_latex("cv.tex.j2", "cv", data)
+    cv_tex = render_latex("cv.tex.j2", "cv", load_data(CV_DATA_PATH))
     CV_TEX.write_text(cv_tex, encoding="utf-8")
     print(f"wrote {CV_TEX.relative_to(ROOT)}")
 
-    html_fragment = render_html_fragment(data)
-    if splice_html(html_fragment):
+    # The current site embeds the PDF. The legacy fragment expects the old schema.
+    if "section" not in data and splice_html(render_html_fragment(data)):
         print(f"updated {RESUME_HTML.relative_to(ROOT)}")
     else:
         print(f"left {RESUME_HTML.relative_to(ROOT)} alone (PDF embed, no resume markers)")
