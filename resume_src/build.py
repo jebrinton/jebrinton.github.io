@@ -225,9 +225,9 @@ def splice_html(fragment: str) -> bool:
 def main() -> int:
     data = load_data()
 
-    resume_tex = render_latex("resume.tex.j2", "resume", data)
-    RESUME_TEX.write_text(resume_tex, encoding="utf-8")
-    print(f"wrote {RESUME_TEX.relative_to(ROOT)}")
+    # The résumé is built in ~/brain/resumes and synced into assets/resume.pdf
+    # (see assets/resume-version.txt). This script only builds the CV now.
+    print("skipped resume.tex: the résumé comes from ~/brain/resumes (see assets/resume-version.txt)")
 
     cv_tex = render_latex("cv.tex.j2", "cv", load_data(CV_DATA_PATH))
     CV_TEX.write_text(cv_tex, encoding="utf-8")

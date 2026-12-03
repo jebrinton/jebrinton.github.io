@@ -1,5 +1,8 @@
 # resume_src — résumé and CV build
 
+> **The main résumé now comes from `~/brain/resumes`** (private), variant `general`. `assets/resume.pdf` is copied there by `python3 ~/brain/resumes/sync_website.py`, and `assets/resume-version.txt` says which version is live. Don't edit `data.yml` for the résumé; it is kept only as the Nov 30 snapshot. `cv.yml` still builds the academic CV here.
+
+
 Edit `data.yml` for the main résumé and `cv.yml` for the academic CV.
 The main résumé follows the order of the titled blocks under `section:`.
 
