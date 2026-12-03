@@ -53,6 +53,8 @@ As of 2026-11-24, About is published. Offline is a draft. Keep Offline hidden un
 
 GitHub Pages serves every tracked file at `jbrin.me/<path>`, and the repository itself is public. Keep notes, mockups, originals and anything personal in the git-ignored local-only paths listed at the bottom of `.gitignore` (`TODO.md`, `archive/`, `mockups/`, `CLAUDE.local.md`, and so on). Do not put private or working notes in tracked files, comments in `data.yml` included.
 
+The repository's history was rewritten on 2026-12-03 so that it holds only files that are on the site. Do not merge, rebase onto or push a branch, worktree or clone that descends from an earlier commit: that would put the removed files back into public history. Start from a fresh clone or reset to `origin/main`.
+
 ### Workflow — every time you touch `site_src/`
 
 1. Edit the source (`content/`, `templates/`, `static.css` or `design.md`).
