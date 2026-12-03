@@ -114,7 +114,7 @@ Three placement modes, selectable per-image in markdown:
 | Page    | URL               | Content                                                             |
 | ------- | ----------------- | ------------------------------------------------------------------- |
 | Home    | `/` (index.html)  | Photo composition from `content/home-gallery.json`                   |
-| About   | `/about.html`     | Bio. **Draft, not published**                                         |
+| About   | `/about.html`     | Bio and favorites.                                                  |
 | Blog    | `/blog.html`      | Post index; posts in `content/blog/`; RSS at `/feed.xml`             |
 | Travels | `/travels.html`   | Optimized photo gallery (was "Photography")                         |
 | Offline | `/offline.html`   | Simple images + text; Jacob authors the markdown. **Draft, not published** |
