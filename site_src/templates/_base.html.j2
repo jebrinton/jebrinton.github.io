@@ -4,13 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
   {% if base_href %}<base href="{{ base_href }}">{% endif %}
+  <meta name="color-scheme" content="light">
   <title>{% if title and title != "Jacob Brinton" %}{{ title }} — {% endif %}Jacob Brinton</title>
   {% if description %}<meta name="description" content="{{ description }}">{% endif %}
   <link rel="icon" type="image/x-icon" href="assets/jb-caslon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=caslon-1">
-  <link rel="stylesheet" href="assets/site.css?v=caslon-1">
+  <link rel="alternate" type="application/rss+xml" title="{{ feed_title }}" href="{{ site_url }}/feed.xml">
+  <link rel="stylesheet" href="assets/site.css?v=caslon-2">
 </head>
 <body>
   {% include "_nav.html.j2" %}
@@ -34,27 +35,31 @@
     </div>
     <div class="gallery">
       {% for photo in photos %}
-      <div class="gallery__item">
+      <button type="button" class="gallery__item" aria-label="View photo{% if photo.alt %}: {{ photo.alt }}{% endif %}" aria-haspopup="dialog">
         <img
           src="{{ photo.src }}"
-          {% if photo.srcset is defined %}srcset="{{ photo.srcset }}"{% endif %}
-          {% if photo.srcset is defined %}sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"{% endif %}
+          {% if photo.srcset is defined %}
+          srcset="{{ photo.srcset }}"
+          sizes="auto, (max-width: 640px) calc(100vw - 48px), (max-width: 900px) 44vw, 29vw"
+          {% endif %}
+          {% if photo.width and photo.height %}
+          width="{{ photo.width }}" height="{{ photo.height }}"
+          {% endif %}
           alt="{{ photo.alt | default('') }}"
-          data-full="{{ photo.src }}"
           loading="lazy"
           decoding="async"
         >
-      </div>
+      </button>
       {% endfor %}
     </div>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-      <button class="lightbox__close" aria-label="Close">&times;</button>
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <button class="lightbox__close" aria-label="Close" autofocus>&times;</button>
       <button class="lightbox__nav lightbox__prev" aria-label="Previous">&#8592;</button>
-      <img class="lightbox__img" src="" alt="">
+      <img class="lightbox__img" alt="">
       <p class="lightbox__caption"></p>
       <button class="lightbox__nav lightbox__next" aria-label="Next">&#8594;</button>
-    </div>
+    </dialog>
     <script>
     (function () {
       var items = Array.from(document.querySelectorAll('.gallery__item img'));
@@ -66,29 +71,24 @@
       function show(idx) {
         cur = ((idx % items.length) + items.length) % items.length;
         var img = items[cur];
-        lbImg.src = img.dataset.full || img.src;
+        lbImg.src = img.src;
         lbImg.alt = img.alt;
         lbCap.textContent = img.alt;
-        lb.classList.add('lb-open');
-        document.body.style.overflow = 'hidden';
-      }
-      function close() {
-        lb.classList.remove('lb-open');
-        document.body.style.overflow = '';
+        if (!lb.open) lb.showModal();
       }
 
       items.forEach(function (img, i) {
         img.parentElement.addEventListener('click', function () { show(i); });
       });
-      lb.querySelector('.lightbox__close').addEventListener('click', close);
-      lb.querySelector('.lightbox__prev').addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
-      lb.querySelector('.lightbox__next').addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
-      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-      document.addEventListener('keydown', function (e) {
-        if (!lb.classList.contains('lb-open')) return;
-        if (e.key === 'Escape')      close();
-        if (e.key === 'ArrowLeft')   show(cur - 1);
-        if (e.key === 'ArrowRight')  show(cur + 1);
+      lb.querySelector('.lightbox__close').addEventListener('click', function () { lb.close(); });
+      lb.querySelector('.lightbox__prev').addEventListener('click', function () { show(cur - 1); });
+      lb.querySelector('.lightbox__next').addEventListener('click', function () { show(cur + 1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+      lb.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          show(cur + (e.key === 'ArrowLeft' ? -1 : 1));
+        }
       });
     })();
     </script>
@@ -100,7 +100,7 @@
         <h1>{{ title }}</h1>
         <a href="{{ pdf }}" download class="btn-download">Download PDF</a>
       </div>
-      <object data="{{ pdf }}" type="application/pdf" class="resume-iframe">
+      <object data="{{ pdf }}" type="application/pdf" class="resume-iframe" aria-label="{{ title }} PDF">
         <p class="resume-fallback">Your browser doesn't display PDFs inline. <a href="{{ pdf }}">Download instead.</a></p>
       </object>
     </div>

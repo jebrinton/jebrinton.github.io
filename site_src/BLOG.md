@@ -46,6 +46,10 @@ only include verified published copies. The original `source_url` is merged in.
 previews, and Cmd/Ctrl-K search. Imported footnote IDs/backlinks are preserved.
 Without JavaScript the original endnotes remain readable and linked.
 
+`feed.xml` is the RSS feed: full post bodies with absolute links, newest first,
+capped at 30 posts. Its title and description are constants at the top of
+`site_src/build.py`. Every page head links it and the footer has an RSS icon.
+
 `blog-search.json` is generated from published posts only and contains full plain
 text for search and the read-only MCP service in `mcp/`. Drafts are excluded.
 

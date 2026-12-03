@@ -6,6 +6,7 @@ Usage (from repo root):
     python site_src/build.py              # build all pages + regenerate CSS
     python site_src/build.py --page home  # build just index.html
     python site_src/build.py --check      # dry-run (no writes)
+    python site_src/build.py --drafts     # also render draft pages into _drafts/ (local preview)
     python site_src/build.py --images     # generate optimized WebP photos
     python site_src/build.py --favicon    # regenerate favicon files
 
@@ -17,6 +18,12 @@ Source of truth:
 Output:
     assets/site.css            generated CSS (overwritten each build)
     <repo-root>/<page>.html    generated HTML (overwritten each build)
+    feed.xml                   RSS feed of published blog posts
+
+Drafts:
+    `draft: true` in a page's front matter keeps it out of the site: no HTML is
+    written to the repo root and its nav link disappears. The build never deletes
+    files, so remove an already-published <page>.html by hand when drafting a page.
 
 Hand-edits to output files are clobbered on next build. Edit sources instead.
 """
@@ -25,11 +32,14 @@ from __future__ import annotations
 import argparse
 from html.parser import HTMLParser
 import math
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
 import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urljoin
+from xml.sax.saxutils import escape as xml_escape
 
 import yaml
 from jinja2 import ChainableUndefined, Environment, FileSystemLoader, select_autoescape
@@ -44,6 +54,12 @@ TEMPLATES = SITE_SRC / "templates"
 ASSETS    = ROOT / "assets"
 NATURE    = ASSETS / "nature"
 PHOTOS    = ASSETS / "photos"
+DRAFTS    = ROOT / "_drafts"        # git-ignored preview output for draft pages
+
+SITE_URL         = "https://jbrin.me"
+FEED_TITLE       = "Jacob Brinton — Blog"
+FEED_DESCRIPTION = "Blog posts by Jacob Brinton."
+FEED_LIMIT       = 30
 
 PAGES = [
     # (page_slug,  output_file,    active_nav)
@@ -163,18 +179,40 @@ class PillExtension(md_lib.Extension):
         md.preprocessors.register(PillPreprocessor(md), "pill", 200)
 
 
-def _inject_img_attrs(html: str) -> str:
-    """Add loading=lazy and decoding=async to any <img> that lacks them."""
-    def _fix(m: re.Match) -> str:
-        tag = m.group(0)
-        if 'loading=' not in tag:
-            tag = tag[:-1] + ' loading="lazy">'
-        if 'decoding=' not in tag:
-            tag = tag[:-1] + ' decoding="async">'
-        return tag
+def _local_image_size(src: str) -> tuple[int, int] | None:
+    """Pixel size of an image stored in this repo; None for remote or missing files."""
+    if re.match(r"[a-z][a-z0-9+.-]*:|//", src, re.I):
+        return None
+    rel = re.sub(r"^(\.\./|/)+", "", unquote(src.split("?")[0].split("#")[0]))
+    path = ROOT / rel
+    if not path.is_file():
+        return None
+    try:
+        from PIL import Image as PILImage
+        with PILImage.open(path) as img:
+            return img.size
+    except Exception:
+        return None
 
-    # Only match standalone img tags (not those already inside .pill spans)
-    return re.sub(r'<img\b[^>]*>', _fix, html)
+
+def _inject_img_attrs(html: str) -> str:
+    """Give every <img> lazy loading and async decoding, plus intrinsic
+    width/height for local files so the page reserves space before they load."""
+    def _fix(m: re.Match) -> str:
+        # Markdown emits `<img ... />`; drop the slash so attributes append cleanly.
+        tag = m.group(0)[:-1].rstrip().rstrip("/").rstrip()
+        if "width=" not in tag and "height=" not in tag:
+            src = re.search(r'\bsrc="([^"]+)"', tag)
+            size = _local_image_size(src.group(1)) if src else None
+            if size:
+                tag += f' width="{size[0]}" height="{size[1]}"'
+        if "loading=" not in tag:
+            tag += ' loading="lazy"'
+        if "decoding=" not in tag:
+            tag += ' decoding="async"'
+        return tag + ">"
+
+    return re.sub(r"<img\b[^>]*>", _fix, html)
 
 
 def render_markdown(body: str) -> str:
@@ -231,7 +269,8 @@ def enrich_photos(photos: list[dict], manifest: dict) -> list[dict]:
             p["srcset"] = f"{w800} 800w, {w1600} 1600w"
             p["src"]    = w1600   # prefer WebP src
             if info.get("width") and info.get("height"):
-                p["ar"] = f"{info['width']}/{info['height']}"
+                p["width"] = info["width"]
+                p["height"] = info["height"]
         enriched.append(p)
     return enriched
 
@@ -354,6 +393,63 @@ def load_blog_posts() -> list[dict]:
             "url": f"blog/{path.stem}.html",
         })
     return sorted(posts, key=lambda post: (post["date_iso"], post["slug"]), reverse=True)
+
+
+# ─── RSS feed ──────────────────────────────────────────────────────────────────
+
+_XML_INVALID = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def render_feed(posts: list[dict]) -> str:
+    """RSS 2.0 with full post bodies. Output depends only on the posts, so
+    rebuilding without a content change leaves feed.xml untouched."""
+    def rfc822(day: date) -> str:
+        # Posts carry a date and no time; noon UTC keeps that date in every timezone.
+        return format_datetime(datetime(day.year, day.month, day.day, 12, tzinfo=timezone.utc))
+
+    def absolutize(html: str, base: str) -> str:
+        # Readers show the body away from the site, so links, images and
+        # footnote anchors all have to be absolute.
+        return re.sub(r'\b(href|src)="([^"]*)"',
+                      lambda m: f'{m.group(1)}="{urljoin(base, m.group(2))}"', html)
+
+    days = [date.fromisoformat(p["date_iso"]) for p in posts]
+    days += [date.fromisoformat(str(p["updated"])) for p in posts if p.get("updated")]
+    items = []
+    for post in posts[:FEED_LIMIT]:
+        link = f"{SITE_URL}/{post['url']}"
+        body = _XML_INVALID.sub("", absolutize(post["body_html"], link))
+        body = body.replace("]]>", "]]]]><![CDATA[>")
+        excerpt = " ".join(post["text"].split())
+        if len(excerpt) > 280:
+            excerpt = excerpt[:280].rsplit(" ", 1)[0] + "…"
+        authors = ", ".join(post.get("authors") or ["Jacob Brinton"])
+        items.append(
+            "    <item>\n"
+            f"      <title>{xml_escape(str(post['title']))}</title>\n"
+            f"      <link>{xml_escape(link)}</link>\n"
+            f'      <guid isPermaLink="true">{xml_escape(link)}</guid>\n'
+            f"      <pubDate>{rfc822(date.fromisoformat(post['date_iso']))}</pubDate>\n"
+            f"      <dc:creator>{xml_escape(authors)}</dc:creator>\n"
+            f"      <description>{xml_escape(excerpt)}</description>\n"
+            f"      <content:encoded><![CDATA[{body}]]></content:encoded>\n"
+            "    </item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"'
+        ' xmlns:content="http://purl.org/rss/1.0/modules/content/"'
+        ' xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
+        "  <channel>\n"
+        f"    <title>{xml_escape(FEED_TITLE)}</title>\n"
+        f"    <link>{SITE_URL}/blog.html</link>\n"
+        f"    <description>{xml_escape(FEED_DESCRIPTION)}</description>\n"
+        "    <language>en</language>\n"
+        + (f"    <lastBuildDate>{rfc822(max(days))}</lastBuildDate>\n" if days else "")
+        + f'    <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>\n'
+        + "\n".join(items) + ("\n" if items else "")
+        + "  </channel>\n</rss>\n"
+    )
 
 
 # ─── Image optimization ────────────────────────────────────────────────────────
@@ -490,7 +586,8 @@ def main() -> int:
     # Build pages
     env = make_env()
     drafts = {p[0] for p in PAGES if page_is_draft(p[0])}
-    env.globals["draft_pages"] = drafts
+    # Templates read these: the nav hides draft pages, every head links the feed.
+    env.globals.update(draft_pages=drafts, site_url=SITE_URL, feed_title=FEED_TITLE)
     pages_to_build = [p for p in PAGES if args.page is None or p[0] == args.page]
     any_changes = css_changed
 
@@ -509,7 +606,7 @@ def main() -> int:
             print(f"  ✗ {slug}: render failed — {type(e).__name__}: {e}", file=sys.stderr)
             return 2
 
-        out_path = (ROOT / "_drafts" if is_draft else ROOT) / out_name
+        out_path = (DRAFTS if is_draft else ROOT) / out_name
         shown = f"_drafts/{out_name}" if is_draft else out_name
         changed = write_if_changed(html, out_path, args.check)
         any_changes = any_changes or changed
@@ -526,6 +623,9 @@ def main() -> int:
         changed = write_if_changed(json.dumps(search_index, ensure_ascii=False, indent=2) + "\n",
                                    ROOT / "blog-search.json", args.check)
         any_changes = any_changes or changed
+        changed = write_if_changed(render_feed(posts), ROOT / "feed.xml", args.check)
+        any_changes = any_changes or changed
+        print(f"  ✓ feed.xml [{'changed' if changed else 'unchanged'}]")
         for post in posts:
             html = env.get_template("blog-post.html.j2").render(
                 active="blog", root_path="../", post=post, title=post["title"])

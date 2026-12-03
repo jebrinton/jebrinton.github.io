@@ -7,7 +7,7 @@
   <title>404 &mdash; Jacob Brinton</title>
   <link rel="icon" type="image/x-icon" href="assets/jb-caslon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=caslon-1">
-  <link rel="stylesheet" href="assets/site.css?v=caslon-1">
+  <link rel="stylesheet" href="assets/site.css?v=caslon-2">
   <style>
     .four-oh-four {
       position: relative;
@@ -81,18 +81,18 @@
 
   <nav class="nav" id="site-nav" role="navigation" aria-label="Main navigation">
     <a href="index.html" class="nav__home">Jacob Brinton</a>
-    <ul class="nav__links" role="list">
+    <button type="button" class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__links" id="nav-links" role="list">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="blog.html">Blog</a></li>
       <li><a href="travels.html">Travels</a></li>
       <li><a href="resume.html">Resume</a></li>
     </ul>
-    <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false"
-            onclick="var n=document.getElementById('site-nav');n.classList.toggle('nav--open');this.setAttribute('aria-expanded',n.classList.contains('nav--open'))">
-      <span></span><span></span><span></span>
-    </button>
   </nav>
+  <script defer src="js/nav-menu.js"></script>
 
   <section class="four-oh-four">
     <div class="four-oh-four__canvas" id="glitch-canvas"></div>

@@ -233,7 +233,7 @@ awards:
 
   - name: "Tetris Reinforcement Learning Competition \\textemdash\\ 2nd of 150"
     date: "May 2024"
-    note: "CS 506 Tools for Data Science, Boston University."
+    note: "CS 440 Introduction to Artificial Intelligence, Boston University."
     targets: [cv]
 
 # ---------------------------------------------------------------------

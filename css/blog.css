@@ -33,11 +33,6 @@
 .blog-page a:focus-visible, .blog-page button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .skip-link { position: fixed; top: -100px; left: 24px; z-index: 300; padding: 12px 18px; background: var(--paper); }
 .skip-link:focus { top: 12px; }
-@media (max-width: 1050px) {
-  .blog-page .nav__links { display: none; }
-  .blog-page .nav__hamburger { display: flex; }
-  .blog-page .nav--open .nav__links { display: flex; }
-}
 @media (max-width: 640px) {
   .blog-main { padding-top: 116px; padding-bottom: 70px; }
   .blog-heading { margin-bottom: 36px; }
@@ -89,7 +84,7 @@
 .search-results [aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .search-results [aria-selected="true"] strong { color: var(--accent); }
 .article-body .footnotes, .article-body .footnote { max-width: none; }
-.article-body :is(.footnote-reference, sup) a { text-decoration: none; padding: 0 .08em; color: var(--accent); }
+.article-body :is(.footnote-reference, sup) a { text-decoration: underline; padding: 0 .08em; color: var(--ink-soft); }
 .article-body [role="doc-endnote"]:target, .article-body .footnote li:target { outline: 1px solid var(--accent); outline-offset: 8px; }
 .footnote-popover { position: fixed; z-index: 300; width: min(420px, calc(100vw - 24px)); max-height: min(420px, calc(100dvh - 24px)); overflow-y: auto; padding: 16px 20px 20px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); box-shadow: 0 8px 30px #0002; font-size: 18px; line-height: 1.5; }
 .footnote-popover header { font: 17px var(--heading-stack); margin-bottom: 8px; }

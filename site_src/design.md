@@ -111,15 +111,16 @@ Three placement modes, selectable per-image in markdown:
 
 ## Pages
 
-| Page    | URL              | Content                                                            |
-| ------- | ---------------- | ----------------------------------------------------------------- |
-| Home    | `/` (index.html) | Big-serif essay (above-the-fold only) + pfp (`IMG_4100.jpeg`, right) |
-| About   | `/about.html`    | Full bio + headshot                                               |
-| Travels | `/travels.html`  | Optimized photo gallery (was "Photography")                       |
-| Offline | `/offline.html`  | Simple images + text; Jacob authors the markdown                  |
-| Resume  | `/resume.html`   | Title + embedded `assets/resume.pdf` + download button            |
+| Page    | URL               | Content                                                             |
+| ------- | ----------------- | ------------------------------------------------------------------- |
+| Home    | `/` (index.html)  | Photo composition from `content/home-gallery.json`                   |
+| About   | `/about.html`     | Bio. **Draft, not published**                                         |
+| Blog    | `/blog.html`      | Post index; posts in `content/blog/`; RSS at `/feed.xml`             |
+| Travels | `/travels.html`   | Optimized photo gallery (was "Photography")                         |
+| Offline | `/offline.html`   | Simple images + text; Jacob authors the markdown. **Draft, not published** |
+| Resume  | `/resume.html`    | Title + embedded `assets/resume.pdf` + download button              |
 
-Nav order: Home · About · Travels · Offline · Resume.
+Nav order: Home · About · Blog · Travels · Offline · Resume. Draft pages are left out of the nav.
 
 ## Authoring a page
 
@@ -139,6 +140,10 @@ Body copy here. Supports **footnotes**[^1], floated images, etc.
 
 Run `python site_src/build.py` after any edit. Output HTML is generated — never
 hand-edit it.
+
+Add `draft: true` to the front matter to keep a page off the site: it is not
+built and its nav link is hidden. `python site_src/build.py --drafts` renders
+drafts into the git-ignored `_drafts/` folder for preview.
 
 ## Voice (hard rule)
 
